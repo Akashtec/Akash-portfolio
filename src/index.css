@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg-dark: #050505;
+  --color-bg-light: #F4F4F5;
+  --color-accent: #E2FF31; /* Neon yellow/green accent */
+  
+  --color-text-light: #FFFFFF;
+  --color-text-dark: #000000;
+  --color-text-muted-light: #A1A1AA;
+  --color-text-muted-dark: #52525B;
+
+  --animate-gradient-x: gradient-x 4s ease infinite;
+  
+  @keyframes gradient-x {
+    0%, 100% {
+      background-size: 200% 200%;
+      background-position: left center;
+    }
+    50% {
+      background-size: 200% 200%;
+      background-position: right center;
+    }
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1px var(--color-text-light);
+    color: transparent;
+  }
+  .text-outline-dark {
+    -webkit-text-stroke: 1px var(--color-text-dark);
+    color: transparent;
+  }
+  .text-outline:hover, .text-outline-dark:hover {
+    color: currentColor;
+    -webkit-text-stroke: 0;
+  }
+}
+
+body {
+  @apply bg-bg-dark text-text-light font-sans antialiased overflow-x-hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-zinc-600;
+}
